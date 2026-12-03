@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_medals_import_cas",
+  "source_file": "data import - url.sas",
+  "source_blob_sha": "1d7f24856c3f4919df9b4deff1b2921167851ef2",
+  "source_commit": "f5a0f9f94a408b4e1f08ff7e60c050fc117484f5",
+  "notes": "PROC IMPORT of the medals CSV and the promote=yes DATA step into casuser, verbatim; the HTTP download is replaced by 7 inline sample rows and the dropTable/casutil steps are not part of this bundle."
+}

@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-03T15:52:42.068480+00:00",
+  "_captured_run_id": "r_5e6d06b911f94005af742440da3b7565",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "7 rows created in WORK.MEDALS1",
+    "The data set CASUSER.MEDALS1 has 7 observations and 8 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
