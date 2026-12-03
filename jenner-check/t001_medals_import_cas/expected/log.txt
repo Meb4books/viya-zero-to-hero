@@ -1,0 +1,52 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          filename t temp;
+NOTE: Fileref T assigned to temp file.
+4          /* sample rows standing in for the medals.csv download */
+5          data _null_;
+6            file t;
+7            put 'Year,City,Sport,Discipline,NOC,Event,Event gender,Medal';
+8            put '1924,Chamonix,Skating,Figure skating,AUT,individual,M,Silver';
+9            put '1924,Chamonix,Skating,Figure skating,AUT,individual,W,Gold';
+10           put '1924,Chamonix,Skating,Figure skating,AUT,pairs,X,Gold';
+11           put '1924,Chamonix,Bobsleigh,Bobsleigh,BEL,four-man,M,Bronze';
+12           put '1924,Chamonix,Ice Hockey,Ice Hockey,CAN,ice hockey,M,Gold';
+13           put '1928,St. Moritz,Skeleton,Skeleton,USA,individual,M,Silver';
+14           put '1932,Lake Placid,Speed skating,Speed skating,USA,500m,M,Gold';
+15         run;
+NOTE: DATA _null_
+
+NOTE: Writing to fileref t (/tmp/work/r_5e6d06b911f94005af742440da3b7565/work/fb4bc101-f713-4f8a-8432-c5d4238bae35/jenner_temp_T_5537e95a21e4443aa67422dca901ea3b.tmp)
+
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+16
+17         /* Tell SAS to allow "nonstandard" names */
+18         options validvarname=any;
+NOTE: Option VALIDVARNAME changed to ANY.
+19
+20         /* import to a SAS data set */
+21         proc import
+22           file=t
+23           out=work.medals1 replace
+24           dbms=csv;
+25         run;
+NOTE: PROC IMPORT datafile=t out=WORK.MEDALS1
+
+7 rows created in WORK.MEDALS1 from t.
+NOTE: WORK.MEDALS1 data set was successfully created.
+26
+27         data casuser.medals1(promote=yes);
+28         set work.medals1;
+29         run;
+NOTE: DATA CASUSER.MEDALS1
+
+NOTE: a library was created by implicit reference at ./casuser.
+
+NOTE: There were 7 observations read from the data set WORK.MEDALS1.
+NOTE: The data set CASUSER.MEDALS1 has 7 observations and 8 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
